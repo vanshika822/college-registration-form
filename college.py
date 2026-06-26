@@ -77,8 +77,13 @@ if submit:
     elif "@" not in email or "." not in email:
         st.error("⚠ Enter a valid email address.")
     else:
-        sheet.append_row([name,roll_no,registration_no,father_name,mother_name,str(date_of_birth),gender,email,mobile_no,course,sem,address])
-        st.success(" Registration Submitted Successfully!")
+        try:
+            sheet.append_row([name,roll_no,registration_no,father_name,mother_name,str(date_of_birth),gender,email,mobile_no,course,sem,address])
+            st.success(" Registration Submitted Successfully!")
+        except Exception as e:
+            st.error(f"Error: {e}")
+    
+
         st.subheader("Student Details")
 
         st.write("Name:", name)
